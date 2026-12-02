@@ -18,7 +18,8 @@
   <nav class="topnav" aria-label="Elite navigation">
     <a class="tab" href="#install">Install</a>
     <a class="tab" href="#guide">Guide</a>
-    <a class="tab" href="editor.html">Patch Editor</a>
+    <a class="tab" href="editor.html#editor">Patch Editor</a>
+    <a class="tab" href="editor.html#patches">Patch Manager</a>
   </nav>
 </header>
 <main>
@@ -28,7 +29,8 @@
     <p>Layer two Virus-compatible patches or split them across the keyboard. Save complete sounds to the 16 pads for one-tap recall.</p>
     <p>SMK-37 Elite port by Fenderberg. Original <a href="https://github.com/j0kerpack/InfeKt-FM1">InfeKt-FM1 by J0KERPACK</a>, used with permission.</p>
     <p class="elite-actions"><a class="btn" href="downloads/InfeKt-SMK37-Elite-0.0.6-usb.fwsc" download>Download v0.0.6</a>
-       <a class="btn plain" href="editor.html">Open Patch Editor</a></p>
+       <a class="btn plain" href="editor.html#editor">Open Patch Editor</a>
+       <a class="btn plain" href="editor.html#patches">Open Patch Manager</a></p>
   </section>
 
   <section class="panel" id="guide">
@@ -59,7 +61,13 @@
   <section class="panel" id="editor">
     <h2>USB Patch Editor</h2>
     <p>Connect an Elite running InfeKt to Chrome or Edge with a USB data cable. Open the editor, click <strong>Connect editor</strong> and allow MIDI access. Select Part A or B to edit the patch live. To keep the complete sound, save it to a pad on the keyboard.</p>
-    <p><a class="btn plain" href="editor.html">Open Patch Editor</a></p>
+    <p><a class="btn plain" href="editor.html#editor">Open Patch Editor</a></p>
+  </section>
+
+  <section class="panel" id="manager">
+    <h2>USB Patch Manager</h2>
+    <p>Click <strong>Read banks</strong> to browse your Elite’s sounds. Back up or export patches as <code>.syx</code> or <code>.mid</code>. Open local patch files and arrange Bank A, then choose <strong>Write to Elite</strong> to send the queued changes. Bank B is the read-only factory bank. You can export its sounds or copy them to your local bank.</p>
+    <p><a class="btn plain" href="editor.html#patches">Open Patch Manager</a></p>
   </section>
 
   <section class="panel" id="install">
