@@ -28,7 +28,7 @@
     <p class="tagline">A virtual analog synth for the M-VAVE SMK-37 Elite</p>
     <p>Layer two Virus-compatible patches or split them across the keyboard. Save complete sounds to the 16 pads for one-tap recall.</p>
     <p>SMK-37 Elite port by Fenderberg. Original <a href="https://github.com/j0kerpack/InfeKt-FM1">InfeKt-FM1 by J0KERPACK</a>, used with permission.</p>
-    <p class="elite-actions"><a class="btn" href="downloads/InfeKt-SMK37-Elite-0.0.6-usb.fwsc" download>Download v0.0.6</a>
+    <p class="elite-actions"><a class="btn" href="downloads/InfeKt-SMK37-Elite-0.0.7-usb.fwsc" download>Download v0.0.7</a>
        <a class="btn plain" href="editor.html#editor">Open Patch Editor</a>
        <a class="btn plain" href="editor.html#patches">Open Patch Manager</a></p>
   </section>
@@ -40,7 +40,7 @@
         <h3>Browse and shape a patch</h3>
         <ul>
           <li>Press <strong>PATCH</strong> to go to HOME. Use <strong>&lt;</strong> and <strong>&gt;</strong> to browse, or <strong>KNOB BANK</strong> to switch banks.</li>
-          <li>Bank A starts with 128 factory sounds and can be edited. Bank B holds 128 read-only factory sounds.</li>
+          <li>Bank A starts with 128 factory sounds. Banks C and D add 128 empty slots each. Bank B holds 128 read-only factory sounds.</li>
           <li>On HOME the eight knobs control cutoff, resonance, amp attack, amp release, oscillator balance, LFO 1 rate, chorus mix and LFO 1 amount.</li>
           <li>Faders 1–4 control master volume, amp decay, amp sustain and FX send respectively.</li>
         </ul>
@@ -54,7 +54,7 @@
         </ol>
       </div>
     </div>
-    <p>Each newly saved pad includes both patches, their unsaved edits, the selected part, MIDI channels, volumes, effect send, voice allocation and unison settings. It also recalls tempo when playback is stopped. Older single-patch pads still recall the patch they originally saved. Hold the pad again to save both parts in that slot.</p>
+    <p>Each newly saved pad includes its own copy of both patches, their unsaved edits, the selected part, MIDI channels, volumes, effect send, voice allocation and unison settings. Changing or deleting a patch in a bank leaves the copy on the pad intact. The pad also recalls tempo when playback is stopped. Older single-patch pads still recall the patch they originally saved. Hold the pad again to save both parts in that slot.</p>
     <p>On the sequencer page, the pads control steps. For descriptions of the synth parameters and sequencer, see the <a href="https://j0kerpack.github.io/InfeKt-FM1/guide.html">original InfeKt-FM1 guide</a>.</p>
   </section>
 
@@ -66,25 +66,26 @@
 
   <section class="panel" id="manager">
     <h2>USB Patch Manager</h2>
-    <p>Click <strong>Read banks</strong> to browse your Elite’s sounds. Back up or export patches as <code>.syx</code> or <code>.mid</code>. Open local patch files and arrange Bank A, then choose <strong>Write to Elite</strong> to send the queued changes. Bank B is the read-only factory bank. You can export its sounds or copy them to your local bank.</p>
+    <p>Click <strong>Read banks</strong> to browse your Elite’s sounds. Back up or export patches as <code>.syx</code> or <code>.mid</code>. Open local patch files and arrange banks A, C and D, then choose <strong>Write to Elite</strong> to send the queued changes. Bank B is the read-only factory bank. You can export its sounds or copy them to your local bank.</p>
+    <p>Banks C and D appear when the connected Elite is running v0.0.7 or later. Patch Manager backups cover the patch banks. The 16 pad presets are stored separately on the Elite.</p>
     <p><a class="btn plain" href="editor.html#patches">Open Patch Manager</a></p>
   </section>
 
   <section class="panel" id="install">
-    <h2>Install v0.0.6</h2>
+    <h2>Install v0.0.7</h2>
     <p>This early release is for the <strong>M-VAVE SMK-37 Elite</strong> over USB. The firmware package has passed build and simulated updater checks. Installation of this build on a physical Elite is pending.</p>
     <ol>
-      <li>Download the <a href="downloads/InfeKt-SMK37-Elite-0.0.6-usb.fwsc" download>Elite firmware package</a> and back up any data you want to keep before switching firmware.</li>
+      <li>Download the <a href="downloads/InfeKt-SMK37-Elite-0.0.7-usb.fwsc" download>Elite firmware package</a> and back up any data you want to keep before switching firmware.</li>
       <li>Use the SMK-aware <a href="https://github.com/fenderberg/fm1-base/tree/5537318ab0cdac664bffead6a815b4045ae51583/tools">fm1-base USB installer</a>. It requires Python with <code>mido</code> and <code>python-rtmidi</code>.</li>
       <li>With the Elite connected, run <code>python tools/fm1_install.py --info</code> from that checkout to confirm it identifies as <strong>SMK-37 Elite</strong>. Pass the path to the downloaded <code>.fwsc</code> to the same script and keep USB connected until it verifies the restart.</li>
     </ol>
-    <p><a href="downloads/InfeKt-SMK37-Elite-0.0.6-source.tar.gz" download>Download the corresponding firmware source and build instructions</a>.</p>
-    <p>v0.0.6 uses USB MIDI. Bluetooth, TRS MIDI input and user wavetable uploads are unavailable on this port.</p>
+    <p><a href="downloads/InfeKt-SMK37-Elite-0.0.7-source.tar.gz" download>Download the corresponding firmware source and build instructions</a>.</p>
+    <p>v0.0.7 uses USB MIDI. Bluetooth, TRS MIDI input and user wavetable uploads are unavailable on this port.</p>
   </section>
 </main>
 <footer class="site">
   <p>The built-in sounds are by Manuel Schleis (Vengeance Sound), Alan Marcero and Sete. <a href="downloads/CREDITS.txt">Original credits</a></p>
-  <p><a href="downloads/InfeKt-SMK37-Elite-0.0.6-source.tar.gz" download>Firmware source</a> · <a href="https://github.com/fenderberg/infekt-elite">Website on GitHub</a> · <a href="LICENSE">Licence</a> · <a href="https://ko-fi.com/j0kerpack">Support J0KERPACK</a></p>
+  <p><a href="downloads/InfeKt-SMK37-Elite-0.0.7-source.tar.gz" download>Firmware source</a> · <a href="https://github.com/fenderberg/infekt-elite">Website on GitHub</a> · <a href="LICENSE">Licence</a> · <a href="https://ko-fi.com/j0kerpack">Support J0KERPACK</a></p>
 </footer>
 </div>
 </body>

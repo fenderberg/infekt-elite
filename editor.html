@@ -21,7 +21,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>InfeKt SMK-37 Elite</title>
+<title>InfeKt SMK-37 Elite · Patch Editor</title>
 <style>
   :root {
     --bg: #08080a; --fg: #ececf0; --dim: #a4a4ad; --mute: #74747d;
@@ -3861,7 +3861,11 @@ const bk = (() => {
     const l = await openLink(BK.buReply, pair);
     if (!l) return null;
     const h = await l.ask(BK.buMsg(BU.HELLO), (r) => r.cmd === BU.R_HELLO, 1500);
-    if (h) { l.ver = h.args[0] | 0; return l; }   // (2: the dump and the extension frame, 1.05)
+    if (h) {
+      l.ver = h.args[0] | 0;
+      if (ELITE_MODE) l.banks = h.args[1] === 4 ? 4 : 2;
+      return l;
+    }
     l.close();
     return null;
   };
@@ -4419,7 +4423,7 @@ const bk = (() => {
 //      model's 512-byte singles converted, extension frames) ----
 const org = (() => {
   const { BU } = BK;
-  const N = 128, NB = ELITE_MODE ? 2 : BU.BANKS.length;
+  const N = 128, NB = ELITE_MODE ? 4 : BU.BANKS.length;
   const V_ORG = 4;                       // (the handshake's version with 06 clear and 07 names)
   const OP = { CLEAR: 0x06, NAMES: 0x07, R_CLEAR: 0x52, R_NAMES: 0x54 };
   const $o = (id) => $("org-" + id);
@@ -4450,8 +4454,8 @@ const org = (() => {
   const dget = (b, i) => (DB.banks[b].pending.has(i) ? DB.banks[b].pending.get(i) : DB.banks[b].slots[i]);
   const get = (sd, i) => (sd === "L" ? lget(i) : dget(DB.cur, i));
   const ver = () => (bk.link ? bk.link.ver | 0 : null);
-  const nbanks = () => ELITE_MODE ? NB : BK.banksOf(ver());
-  const bankWritable = (b) => !ELITE_MODE || b === 0;
+  const nbanks = () => ELITE_MODE ? bk.link?.banks || 2 : BK.banksOf(ver());
+  const bankWritable = (b) => !ELITE_MODE || b !== 1;
   const dirty = () => LB.banks.some((b) => b.dirty) || DB.banks.some((b) => b.pending.size > 0);
   const pendingN = () => DB.banks.reduce((n, b) => n + b.pending.size, 0);
 
@@ -4929,6 +4933,7 @@ const org = (() => {
   }
   async function backup(all) {           // the FM-1's bank shown (all: every bank) as one file, as it holds them
     if (busy) return;
+    if (ELITE_MODE && !bk.link && !(await link())) return;
     const banks = all ? BU.BANKS.slice(0, nbanks()) : [DB.cur];
     if (banks.some((b) => !DB.banks[b].read) && !(await readBanks(banks.filter((b) => !DB.banks[b].read)))) return;
     const list = [];
@@ -5026,9 +5031,11 @@ const org = (() => {
     $o("lcount").textContent = b ? t("org_count", { n: nL, s: sel.L.size }) : "";
     // device bank tabs
     const nb = nbanks();
+    if (ELITE_MODE && DB.cur >= nb) { DB.cur = 0; sel.D.clear(); anchor.D = -1; }
     for (const bt of $o("dtabs").querySelectorAll("button")) {
       const k = +bt.dataset.b, p = DB.banks[k].pending.size;
       bt.setAttribute("aria-pressed", k === DB.cur ? "true" : "false");
+      if (ELITE_MODE) bt.hidden = k >= nb;
       bt.disabled = busy || k >= nb;
       bt.dataset.n = p || "";
       bt.classList.toggle("pend", p > 0);
@@ -6045,8 +6052,8 @@ const LSET = (() => {
   const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
   const unhex = (h) => (typeof h === "string" && /^([0-9a-fA-F]{2})*$/.test(h) ? Uint8Array.from(h.match(/../g) || [], (x) => parseInt(x, 16)) : null);
   const name = (rec, q) => String.fromCharCode(...rec.slice(76 + 10 * q, 86 + 10 * q)).replace(/[^\x20-\x7e]/g, " ").trimEnd();
-  const valid = (rec) => rec && rec.length === REC && rec[0] === 0x4C && rec[1] === 0x53 && (rec[2] === 1 || rec[2] === 2);   // (2: 1.18C30's,
-                                        // the init patch's number moved; the firmware takes both)
+  const valid = (rec) => rec && rec.length === REC && rec[0] === 0x4C && rec[1] === 0x53 &&
+    (rec[2] === 1 || rec[2] === 2 || (ELITE_MODE && rec[2] === 3));
   function decode(rec, tags) {          // the record's fields, for the file's reader
     const rows = [];
     for (let r = 0; r < 16; r++) {

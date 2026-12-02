@@ -1,4 +1,4 @@
-InfeKt for SMK-37 Elite 0.0.6
+InfeKt for SMK-37 Elite 0.0.7
 ============================
 SMK-37 Elite port by Fenderberg.
 Original InfeKt-FM1 synthesizer, firmware application and web editor by J0KERPACK, used with permission.
