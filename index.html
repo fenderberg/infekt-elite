@@ -83,11 +83,14 @@
 
   <section class="panel" id="install">
     <h2>Install v1.0.4</h2>
-    <p>Use a USB data cable and an <strong>M-VAVE SMK-37 Elite</strong>. The 1.0 release includes the four-bank layout, 16 independent pad presets and both browser tools.</p>
+    <p>If M-Flasher 0.12.1 reports <code>Damaged firmware package (flash.bin CRC)</code>, use the same <code>.fwsc</code> file with the USB installer below. M-Flasher reads only 20 of the package&rsquo;s 36 marker blocks, which causes the checksum error.</p>
     <ol>
       <li>Download the <a href="downloads/InfeKt-SMK37-Elite-1.0.4-usb.fwsc" download>Elite firmware package</a> and back up any data you want to keep before switching firmware.</li>
-      <li>Use the SMK-aware <a href="https://github.com/fenderberg/fm1-base/tree/5537318ab0cdac664bffead6a815b4045ae51583/tools">fm1-base USB installer</a>. Install its Python MIDI dependencies with <code>python -m pip install mido python-rtmidi</code>.</li>
-      <li>From that checkout, run <code>python tools/fm1_install.py --info</code> to confirm the device identifies as <strong>SMK-37 Elite</strong>. Then run <code>python tools/fm1_install.py /path/to/InfeKt-SMK37-Elite-1.0.4-usb.fwsc</code> and keep USB connected until the installer verifies the restart.</li>
+      <li>Close M-Flasher and any other app using the Elite&rsquo;s MIDI port. Start the <strong>M-VAVE SMK-37 Elite</strong> normally and connect it with a USB data cable. If it is in download mode, turn it off and on with no buttons held.</li>
+      <li>Download and extract the <a href="https://codeload.github.com/fenderberg/fm1-base/zip/5537318ab0cdac664bffead6a815b4045ae51583">SMK-aware USB installer ZIP</a>. Open a terminal in the extracted folder that contains <code>tools</code>. Use Python 3.12 on Windows. If your Python command is <code>python3</code>, use it in each command below.</li>
+      <li>Install the MIDI dependencies with <code>python -m pip install mido python-rtmidi</code>.</li>
+      <li>Run <code>python tools/fm1_install.py --info</code> and check that the reported model is <strong>SMK-37 Elite</strong>.</li>
+      <li>Run <code>python tools/fm1_install.py "path/to/InfeKt-SMK37-Elite-1.0.4-usb.fwsc"</code>, replacing the quoted path with the location of your download. Confirm when prompted and keep USB connected until the installer verifies the restart.</li>
     </ol>
     <p><a href="downloads/InfeKt-SMK37-Elite-1.0.4-source.tar.gz" download>Download the corresponding firmware source and build instructions</a>.</p>
     <p>After the restart, press the Globe button and open <strong>ABOUT</strong> to check the firmware version. This port uses USB MIDI. Bluetooth, TRS MIDI input and user wavetable uploads are unavailable.</p>
